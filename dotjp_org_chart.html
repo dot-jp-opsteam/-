@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPO法人ドットジェイピー 組織図</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#D7000F;
+    --ink:#1B1B1B;
+    --paper:#FFFFFF;
+    --bg:#F6F5F2;
+    --line:#E3E0DA;
+    --gray:#807C75;
+    --soft:#FBF4F4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px 64px;}
+
+  /* ===== ヘッダー ===== */
+  header{
+    background:var(--ink);
+    color:#fff;
+    padding:40px 20px 36px;
+    position:relative;
+    overflow:hidden;
+  }
+  header .inner{max-width:920px;margin:0 auto;position:relative;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;font-weight:700;
+    color:#fff;opacity:.75;margin-bottom:10px;
+  }
+  h1{
+    font-family:'Shippori Mincho',serif;
+    font-size:clamp(30px,7vw,46px);
+    font-weight:800;letter-spacing:.06em;line-height:1.25;
+  }
+  h1 .dot{color:var(--red);}
+  .head-meta{
+    margin-top:14px;font-size:13px;color:#CFCBC4;
+    display:flex;flex-wrap:wrap;gap:6px 18px;
+  }
+  .head-meta b{color:#fff;font-weight:700;}
+
+  /* ===== レベルの背骨(スパイン) ===== */
+  .level{
+    position:relative;
+    padding:36px 0 8px 26px;
+  }
+  .level::before{
+    content:"";position:absolute;left:7px;top:0;bottom:0;
+    width:2px;background:var(--line);
+  }
+  .level:last-of-type::before{bottom:auto;height:52px;}
+  .level-tag{
+    position:relative;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:6px;
+  }
+  .level-tag::before{
+    content:"";position:absolute;left:-26px;top:50%;
+    transform:translate(-2px,-50%);
+    width:16px;height:16px;border-radius:50%;
+    background:var(--red);
+    box-shadow:0 0 0 4px var(--bg);
+  }
+  .level-tag .num{
+    font-size:11px;font-weight:900;letter-spacing:.14em;
+    color:var(--red);
+  }
+  .level-tag h2{
+    font-family:'Shippori Mincho',serif;
+    font-size:clamp(20px,4.6vw,26px);font-weight:800;letter-spacing:.05em;
+  }
+  .level-note{font-size:12.5px;color:var(--gray);margin-bottom:16px;}
+
+  /* ===== カード ===== */
+  .grid{display:grid;gap:10px;}
+  .g2{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));}
+  .g3{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 15px;
+  }
+  .card.top{border-top:3px solid var(--red);}
+  .role{
+    font-size:11px;font-weight:700;letter-spacing:.08em;
+    color:var(--red);margin-bottom:2px;
+  }
+  .name{font-size:16px;font-weight:700;line-height:1.4;}
+  .desc{font-size:12px;color:var(--gray);margin-top:5px;line-height:1.6;}
+
+  /* セクション内の小見出し */
+  .sub{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.06em;
+    margin:22px 0 10px;
+  }
+  .sub::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* 部署カード */
+  .dept{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:10px;padding:13px 14px;
+  }
+  .dept .dn{font-size:14.5px;font-weight:700;}
+  .dept .da{font-size:11px;color:var(--gray);}
+  .dept .target{
+    display:inline-block;margin-top:8px;
+    font-size:11px;font-weight:700;color:var(--red);
+    background:var(--soft);border-radius:999px;
+    padding:2px 10px;
+  }
+
+  /* エリアカード */
+  .area-card{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;
+  }
+  .area-card .an{font-size:14px;font-weight:700;margin-bottom:6px;}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;}
+  .chip{
+    font-size:11px;font-weight:500;
+    border:1px solid var(--line);border-radius:999px;
+    padding:2px 9px;background:var(--bg);
+  }
+  .chip.jun{color:var(--gray);border-style:dashed;}
+
+  /* 支部ヒエラルキー */
+  .hier{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:12px;padding:20px 16px;
+    text-align:center;
+  }
+  .hier .node{
+    display:inline-block;
+    border:1.5px solid var(--ink);border-radius:8px;
+    padding:8px 22px;font-weight:700;font-size:15px;
+    background:#fff;
+  }
+  .hier .node.red{border-color:var(--red);color:var(--red);}
+  .hier .node small{display:block;font-size:10.5px;font-weight:500;color:var(--gray);}
+  .hier .vline{width:2px;height:18px;background:var(--ink);margin:0 auto;}
+  .hier .pair{
+    display:flex;justify-content:center;align-items:center;gap:10px;
+    flex-wrap:wrap;
+  }
+  .hier .support{
+    font-size:10.5px;color:var(--gray);align-self:center;
+  }
+
+  /* 折りたたみ */
+  details{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:10px;margin-top:10px;
+  }
+  summary{
+    cursor:pointer;padding:12px 15px;
+    font-size:13.5px;font-weight:700;
+    list-style:none;display:flex;align-items:center;gap:8px;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::before{
+    content:"";width:8px;height:8px;border-radius:50%;
+    background:var(--red);flex:none;
+    transition:transform .2s;
+  }
+  details[open] summary::before{transform:scale(1.4);}
+  .d-body{padding:0 15px 14px;font-size:13px;color:var(--ink);}
+  .d-body ul{list-style:none;}
+  .d-body li{
+    padding:6px 0;border-top:1px dashed var(--line);
+    display:flex;gap:10px;flex-wrap:wrap;
+  }
+  .d-body li b{min-width:7.5em;font-weight:700;}
+  .d-body li span{color:var(--gray);font-size:12px;}
+
+  /* 出典 */
+  footer{
+    max-width:920px;margin:40px auto 0;padding:0 16px;
+    font-size:11.5px;color:var(--gray);line-height:1.9;
+  }
+  footer a{color:var(--red);}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <p class="eyebrow">NPO法人ドットジェイピー｜japan produce<span style="color:var(--red)">.</span></p>
+    <h1>組織図 <span class="dot">.</span></h1>
+    <div class="head-meta">
+      <span>全国 <b>35拠点</b></span>
+      <span>学生スタッフ <b>約550名</b></span>
+      <span>創業 <b>1998年</b>・法人設立 <b>2000年</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ LEVEL 1 ============ -->
+  <section class="level">
+    <div class="level-tag"><span class="num">LEVEL 1</span><h2>法人役員(理事・監事)</h2></div>
+    <p class="level-note">法人としての意思決定層。公式サイト「団体概要」(2026年4月更新)より。</p>
+    <div class="grid g3">
+      <div class="card top"><p class="role">理事長(創設者)</p><p class="name">佐藤 大吾</p></div>
+      <div class="card"><p class="role">副理事長</p><p class="name">水谷 正美</p></div>
+      <div class="card"><p class="role">理事</p><p class="name">村崎 浩史</p></div>
+      <div class="card"><p class="role">理事 兼 事務局長</p><p class="name">松永 英也</p></div>
+      <div class="card"><p class="role">理事 兼 執行役員</p><p class="name">木村 亮太</p></div>
+      <div class="card"><p class="role">監事</p><p class="name">名和 道紀</p><p class="desc">公認会計士・名和会計事務所</p></div>
+    </div>
+
+    <details>
+      <summary>委員会(評議委員・顧問など)を見る</summary>
+      <div class="d-body">
+        <ul>
+          <li><b>評議委員</b>石田芳弘・後房雅・倉田薫・河内山哲朗・竹下譲・橋本大二郎・穂坂邦夫・山内直人</li>
+          <li><b>特別顧問</b>与良正男 <span>政治ジャーナリスト・毎日新聞客員編集委員</span></li>
+          <li><b>顧問</b>松野豊・友田景・本田勝裕・吉山勇樹</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ LEVEL 2 ============ -->
+  <section class="level">
+    <div class="level-tag"><span class="num">LEVEL 2</span><h2>事務局・事業局(社会人)</h2></div>
+    <p class="level-note">学生スタッフを予算・実績管理・システム面から支える社会人層。</p>
+    <div class="grid g2">
+      <div class="card top"><p class="role">事務局長</p><p class="name">松永 英也</p></div>
+      <div class="card top"><p class="role">事業局長 兼 インターンシップ事業部長</p><p class="name">石原田 拓郎</p><p class="desc">事業局及びインターンシップ事業を統括</p></div>
+      <div class="card"><p class="role">本部(本部事務局)</p><p class="name">社会人職員</p><p class="desc">予算・実績管理・システム面のバックアップ。事務局担当: 平野智子 ※単語帳より</p></div>
+      <div class="card"><p class="role">キャビネット(担当役員)</p><p class="name">卒業生 15名</p><p class="desc">卒業後、社会人として支部活動を幅広くサポート</p></div>
+    </div>
+
+    <details>
+      <summary>キャビネット メンバー一覧(15名)を見る</summary>
+      <div class="d-body" style="padding-top:6px;">
+        <div class="chips">
+          <span class="chip">大川真司</span><span class="chip">大竹祐登</span><span class="chip">伏見晃一</span>
+          <span class="chip">儘田秋水</span><span class="chip">大濱暢祐</span><span class="chip">黒岩大輝</span>
+          <span class="chip">前田一帆</span><span class="chip">川原功也</span><span class="chip">中山智貴</span>
+          <span class="chip">小山智加</span><span class="chip">山野裕聖</span><span class="chip">児玉崚太郎</span>
+          <span class="chip">津端莉那</span><span class="chip">林田光生</span><span class="chip">佐多陽花</span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ LEVEL 3 ============ -->
+  <section class="level">
+    <div class="level-tag"><span class="num">LEVEL 3</span><h2>インターンシップ事業本部</h2></div>
+    <p class="level-note">学生スタッフの活動全体を束ねる本部組織。単語帳(57期)の組織体制図より。</p>
+    <div class="grid g2">
+      <div class="card top">
+        <p class="role">ソーシャルインターンシップ事業部</p>
+        <p class="name">11エリア × 支部</p>
+        <p class="desc">議員・NPO/NGO・大使館等のインターンを運営する中核。下の LEVEL 4 へ続く</p>
+      </div>
+      <div class="card top">
+        <p class="role">企業インターンシップ事業部</p>
+        <p class="name">CP支部</p>
+        <p class="desc">企業での長期インターンを展開。首都圏(東京)・九州(熊本)</p>
+      </div>
+      <div class="card">
+        <p class="role">ファンクションマネジメント室</p>
+        <p class="name">5ユニット(U)</p>
+        <p class="desc">全社の部署運営の質を担保。室長: 山本敏治 ※単語帳より</p>
+      </div>
+      <div class="card">
+        <p class="role">学生代表</p>
+        <p class="name">外部連携・スタンダード浸透</p>
+        <p class="desc">外部組織との連携施策と、ドットジェイピースタンダードの浸透を担う</p>
+      </div>
+    </div>
+
+    <p class="sub">ファンクションマネジメント室のユニット(U)</p>
+    <div class="grid g3">
+      <div class="dept"><p class="dn">戦略推進U</p><p class="da">経営・集客戦略の立案、全社横断プロジェクト</p></div>
+      <div class="dept"><p class="dn">マーケティングU</p><p class="da">ブランディング・分析で団体の社会的価値を向上</p></div>
+      <div class="dept"><p class="dn">プログラムU</p><p class="da">イベント・コンテストの価値向上、PG/CT統括を支援</p></div>
+      <div class="dept"><p class="dn">事務局U</p><p class="da">財務・書類管理を行う支部事務局をサポート</p></div>
+      <div class="dept"><p class="dn">グローバルU</p><p class="da">国際機関の新規開拓、国際交流イベント、GL統括支援</p></div>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL 4 ============ -->
+  <section class="level">
+    <div class="level-tag"><span class="num">LEVEL 4</span><h2>エリア(全11エリア)</h2></div>
+    <p class="level-note">エリアマネジメント室が全エリアを取りまとめ。各エリアには<b>エリア代表(AM)</b>と、支部に属さず支部をフォローする<b>エリアコア</b>が所属。支部一覧は57期時点。</p>
+    <div class="grid g2">
+      <div class="area-card"><p class="an">北海道・東北</p><div class="chips"><span class="chip">北海道</span><span class="chip">宮城</span><span class="chip jun">山形(準)</span><span class="chip">福島</span></div></div>
+      <div class="area-card"><p class="an">北関東</p><div class="chips"><span class="chip">栃木</span></div></div>
+      <div class="area-card"><p class="an">首都圏</p><div class="chips"><span class="chip">東京1</span><span class="chip">東京2</span><span class="chip">東京3</span><span class="chip">東京4</span><span class="chip">神奈川</span></div></div>
+      <div class="area-card"><p class="an">東海</p><div class="chips"><span class="chip">愛知</span><span class="chip">三重</span><span class="chip">静岡</span></div></div>
+      <div class="area-card"><p class="an">北陸</p><div class="chips"><span class="chip">新潟</span><span class="chip">福井</span><span class="chip jun">石川(準)</span></div></div>
+      <div class="area-card"><p class="an">関西</p><div class="chips"><span class="chip">大阪</span><span class="chip">大阪2</span><span class="chip">京都1</span><span class="chip">京都2</span><span class="chip">兵庫</span></div></div>
+      <div class="area-card"><p class="an">瀬戸内</p><div class="chips"><span class="chip">広島1</span><span class="chip">広島2</span><span class="chip">香川</span><span class="chip">岡山</span></div></div>
+      <div class="area-card"><p class="an">九州1</p><div class="chips"><span class="chip">福岡</span><span class="chip">北九州</span><span class="chip jun">山口</span><span class="chip">長崎</span><span class="chip jun">大分</span></div></div>
+      <div class="area-card"><p class="an">九州2</p><div class="chips"><span class="chip">宮崎</span><span class="chip">熊本1</span><span class="chip">熊本2</span><span class="chip">鹿児島</span></div></div>
+      <div class="area-card"><p class="an">沖縄</p><div class="chips"><span class="chip jun">沖縄</span></div></div>
+    </div>
+    <details>
+      <summary>支部の種類(4タイプ)</summary>
+      <div class="d-body">
+        <ul>
+          <li><b>議員支部</b>議員インターンを提供 <span>例: 東京第1</span></li>
+          <li><b>NPO支部</b>NPO/NGO・大使館等のインターンを提供 <span>例: 大阪第2</span></li>
+          <li><b>CP支部</b>企業での長期インターンを展開 <span>例: 東京CP</span></li>
+          <li><b>両輪支部</b>両方を担当 <span>例: 北海道支部</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ LEVEL 5 ============ -->
+  <section class="level">
+    <div class="level-tag"><span class="num">LEVEL 5</span><h2>支部の内部構造</h2></div>
+    <p class="level-note">各拠点(支部)の運営体制。代表は半年ごとの代表選挙で決定。</p>
+
+    <div class="hier">
+      <div class="pair">
+        <span class="node red">代表(支部代表)<small>マネジャー(M)・統括をまとめる</small></span>
+        <span class="support">◀ 支える</span>
+        <span class="node">副代表<small>支部のサブリーダー</small></span>
+      </div>
+      <div class="vline"></div>
+      <span class="node">各部署の統括<small>部署運営のリーダー・部署員をまとめる</small></span>
+      <div class="vline"></div>
+      <span class="node">部署員(支部スタッフ)<small>部署に所属する全スタッフ</small></span>
+    </div>
+
+    <p class="sub">8つの部署とアプローチ先 ※設置部署は支部により異なる</p>
+    <div class="grid g3">
+      <div class="dept"><p class="dn">コンシューマー</p><p class="da">コンス。集客戦略・学生管理</p><span class="target">→ 学生</span></div>
+      <div class="dept"><p class="dn">クライアント</p><p class="da">CL。新規受入先の開拓営業</p><span class="target">→ 議員・NPO</span></div>
+      <div class="dept"><p class="dn">プログラム・コンテスト</p><p class="da">PG・CT。選考会/イベント運営、未来国会・未来自治体</p><span class="target">→ PG参加者</span></div>
+      <div class="dept"><p class="dn">人財開発</p><p class="da">じんかい。支部課題の解決とスタッフ育成</p><span class="target">→ スタッフ</span></div>
+      <div class="dept"><p class="dn">事務局</p><p class="da">精算書など金銭・重要書類の管理</p><span class="target">→ 支部</span></div>
+      <div class="dept"><p class="dn">アライアンス</p><p class="da">協賛獲得、大学・企業連携</p><span class="target">→ 企業</span></div>
+      <div class="dept"><p class="dn">プロモーション</p><p class="da">プロモ。メディア掲載獲得などの広報</p><span class="target">→ 記者</span></div>
+      <div class="dept"><p class="dn">デジタルマーケティング</p><p class="da">デジマ。公式SNSの運用・情報発信</p><span class="target">→ SNSユーザー</span></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p><b>出典:</b> NPO法人ドットジェイピー公式サイト「団体概要」(2026年4月30日更新) / 57thドットジェイピー スタッフ用単語帳(役職紹介・組織体制図)。</p>
+  <p>※ 支部・役職は期ごとに変動します。エリア・支部一覧およびFM室室長等の担当者名は57期時点の単語帳情報です。</p>
+</footer>
+
+</body>
+</html>
